@@ -362,6 +362,7 @@ Doctors say treatment extends well beyond painkillers. Regular sleep schedules, 
 
 Food habits also matter
 Chocolates, aged cheese, foods containing monosodium glutamate (MSG), processed meats, artificial sweeteners, alcohol, excessive caffeine or even caffeine withdrawal can trigger migraine in some individuals, according to the doctors. "Strong perfumes, incense sticks, vehicular exhaust, flashing lights and sudden weather changes are among other less-recognised triggers," Dr Darshana said. She recommends maintaining a headache diary to help identify personal triggers.`,
+  },
   {
     id: 25,
     image: "/newspaper/article-25.jpeg",
