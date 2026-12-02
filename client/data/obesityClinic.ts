@@ -106,4 +106,37 @@ export const INSIGHT_VIDEOS: InsightVideo[] = [
     duration: "1:01",
     topics: ["Chronic disease", "GLP-1 therapy", "Weight regain", "Lifelong care"],
   },
+  {
+    id: 8,
+    episode: "Episode 8",
+    title: "Weight Plateau on GLP-1: What It Means and What to Do",
+    description:
+      "Your weighing scale hasn't moved in weeks — does that mean your GLP-1 has stopped working? Weight loss is not linear, and temporary plateaus are normal. Dr. Darshana explains how your doctor assesses the cause: whether you've already reached your weight goal and can move to a maintenance phase; whether BMI is rising and diet, exercise and lifestyle need revisiting; whether hunger has increased and the intensification programme needs reassessing; whether HbA1c is high and diabetes medicines should be optimised before escalating the GLP-1 dose; and whether muscle loss means prioritising nutritional recovery and strength training. Your doctor may also change the injection site, consider split dosing or medicine stacking. A plateau is not a failure — discuss the options with your doctor.",
+    src: "/health-videos/obesity-metabolic-health-ep8.mp4",
+    poster: "/health-videos/obesity-metabolic-health-ep8.jpg",
+    duration: "1:24",
+    topics: ["Weight plateau", "Maintenance phase", "Dose escalation", "Muscle loss", "Injection site"],
+  },
+  {
+    id: 9,
+    episode: "Episode 9",
+    title: "Are You Losing Fat or Muscle on GLP-1?",
+    description:
+      "Your weighing scale is moving fast on GLP-1 treatment — but are you losing fat, muscle or both? Some lean mass can be lost along with body fat, and the concern is greater if you're eating too little, not getting enough protein or losing weight rapidly. Dr. Darshana explains why body composition should be measured using DEXA or BIA, the importance of adequate nutrition and avoiding severe calorie restriction, resistance training that suits your fitness, and monitoring strength and physical function. Protein needs are individualised, especially with kidney issues or diet restrictions. The goal is to lose fat safely while preserving muscle and strength. If you feel unusually weak or unable to eat, speak to your doctor — treatment should support your health, not just produce a lower number on the scale.",
+    src: "/health-videos/obesity-metabolic-health-ep9.mp4",
+    poster: "/health-videos/obesity-metabolic-health-ep9.jpg",
+    duration: "0:58",
+    topics: ["Body composition", "Muscle preservation", "Protein", "Resistance training", "DEXA/BIA"],
+  },
+  {
+    id: 10,
+    episode: "Episode 10",
+    title: "Managing GLP-1 Side Effects: Nausea, Constipation & Diarrhea",
+    description:
+      "Nausea, constipation and loose stools are the common side effects of GLP-1 medicines, especially when you start or increase the dose. Dr. Darshana shares simple tips to make the journey smoother: eat smaller portions, avoid greasy or fried foods, eat slowly and stay well hydrated. But not every symptom should be tolerated — persistent vomiting, excessive loose stools or severe abdominal pain need a doctor's attention. Your doctor may slow the dose escalation, adjust treatment or look for another cause. For a comfortable GLP-1 journey, come see us at Altius Hospital.",
+    src: "/health-videos/obesity-metabolic-health-ep10.mp4",
+    poster: "/health-videos/obesity-metabolic-health-ep10.jpg",
+    duration: "1:02",
+    topics: ["Nausea", "Constipation", "Diarrhea", "Hydration", "Red-flag symptoms"],
+  },
 ];

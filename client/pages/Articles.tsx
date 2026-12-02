@@ -362,6 +362,28 @@ Doctors say treatment extends well beyond painkillers. Regular sleep schedules, 
 
 Food habits also matter
 Chocolates, aged cheese, foods containing monosodium glutamate (MSG), processed meats, artificial sweeteners, alcohol, excessive caffeine or even caffeine withdrawal can trigger migraine in some individuals, according to the doctors. "Strong perfumes, incense sticks, vehicular exhaust, flashing lights and sudden weather changes are among other less-recognised triggers," Dr Darshana said. She recommends maintaining a headache diary to help identify personal triggers.`,
+  {
+    id: 25,
+    image: "/newspaper/article-25.jpeg",
+    topic:
+      "Do You Work a Desk Job All Day? These 5 Sitting Mistakes Can Increase the Risk of Diabetes, Doctor Advises",
+    publication: "Vijay Karnataka (VK), by The Times of India",
+    date: "November 2026",
+    text: `Do You Work a Desk Job All Day? These 5 Sitting Mistakes Can Increase the Risk of Diabetes, Doctor Advises
+Vijay Karnataka / Nov 14, 2026
+
+Prolonged sitting at a desk job raises type 2 diabetes risk even in people who exercise regularly. Dr. Rakshith Shetty (Consultant, Endocrinology, Happiest Health) and Dr. Darshana Reddy (Senior Consultant, Internal Medicine, Altius Hospital, Bengaluru) note that sitting 8–10 hours a day slows metabolism, under-uses skeletal muscles, and can lead to insulin resistance, abdominal fat gain, and poor glucose control — regardless of whether someone fits in a daily workout. The article also covers: taking short walks every 30–60 minutes, managing work stress (cortisol spikes affecting blood sugar), and moderating tea/coffee/sweets intake during work hours.`,
+  },
+  {
+    id: 26,
+    image: "/newspaper/article-26.jpeg",
+    topic: "Sleep Tight, Don't Let the Melatonin Bug Bite",
+    publication: "Bangalore Mirror",
+    date: "November 2026",
+    text: `Sleep Tight, Don't Let the Melatonin Bug Bite
+Bangalore Mirror, November 21, 2026 — Iffath Fathima
+
+A rise in melatonin gummies/tablets use among Bengaluru's young adults (ages 18–35) for insomnia and irregular sleep, often without medical consultation. Dr. Darshana Reddy (Altius Hospitals) warns that melatonin is wrongly seen as "risk-free" since it's a natural hormone, and that it only masks underlying causes like anxiety, poor sleep hygiene, or screen exposure rather than curing them. Dr. Ruby Joseph K (Aster CMI Hospital) describes case examples — including a shift-working IT professional who self-escalated his dose to 10mg nightly and experienced side effects like grogginess and poor concentration, and another patient whose unresolved insomnia turned out to be obstructive sleep apnea requiring CPAP therapy. A sidebar lists preventive measures: buying only from reputable sources, avoiding combining melatonin with other sedatives, informing doctors of other medications, keeping a sleep diary, and seeking specialist evaluation for persistent symptoms.`,
   },
 ];
 
