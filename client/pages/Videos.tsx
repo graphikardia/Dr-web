@@ -61,6 +61,9 @@ const videos: Video[] = [
 export default function Videos() {
   const [activeCategory, setActiveCategory] = useState("all");
   const [isMuted, setIsMuted] = useState(true);
+  const [expandedEpisodes, setExpandedEpisodes] = useState<
+    Record<number, boolean>
+  >({});
   const videoRef = useRef<HTMLVideoElement>(null);
   const episodesRef = useRef<HTMLDivElement>(null);
 
@@ -292,9 +295,25 @@ export default function Videos() {
                       <h4 className="text-lg font-bold text-primary group-hover:text-accent transition-colors leading-tight">
                         {ep.title}
                       </h4>
-                      <p className="mt-2 text-sm text-muted-foreground leading-relaxed">
+                      <p
+                        className={cn(
+                          "mt-2 text-sm text-muted-foreground leading-relaxed",
+                          !expandedEpisodes[ep.id] && "line-clamp-4",
+                        )}
+                      >
                         {ep.description}
                       </p>
+                      <button
+                        onClick={() =>
+                          setExpandedEpisodes((prev) => ({
+                            ...prev,
+                            [ep.id]: !prev[ep.id],
+                          }))
+                        }
+                        className="mt-1 text-xs font-semibold text-accent hover:underline"
+                      >
+                        {expandedEpisodes[ep.id] ? "Show less" : "Read more..."}
+                      </button>
                       <div className="mt-3 flex flex-wrap gap-1.5">
                         {ep.topics.map((topic) => (
                           <span

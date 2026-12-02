@@ -365,7 +365,7 @@ Chocolates, aged cheese, foods containing monosodium glutamate (MSG), processed 
   },
   {
     id: 25,
-    image: "/newspaper/article-25.jpeg",
+    image: "/newspaper/news-articles.png",
     topic:
       "Do You Work a Desk Job All Day? These 5 Sitting Mistakes Can Increase the Risk of Diabetes, Doctor Advises",
     publication: "Vijay Karnataka (VK), by The Times of India",
