@@ -15,6 +15,8 @@ import {
 interface ArticleData {
   id: number;
   image: string;
+  /** Continuation page, shown after `image` in the lightbox. */
+  image2?: string;
   topic: string;
   publication: string;
   date: string;
@@ -23,6 +25,26 @@ interface ArticleData {
 }
 
 const articleData: ArticleData[] = [
+  {
+    id: 27,
+    image: "/newspaper/article-27.jpeg",
+    image2: "/newspaper/article-27-page-8.jpeg",
+    topic:
+      "We Have an Emergency: First-Aid Gaps on Bengaluru's Buses and Traffic Junctions",
+    publication: "Bangalore Mirror",
+    date: "December 2026",
+    url: "https://bangaloremirror.indiatimes.com/bangalore/cover-story/we-have-an-emergency/articleshow/136932879.cms",
+    text: `We Have an Emergency
+Bangalore Mirror (Cover Story), December 22, 2026 — Sanjana CS
+
+Bengaluru recorded 5,002 road accidents in 2026 up to October, the highest in a seven-year period, and nearly 14 people are injured on its roads every day. The cover story looks at missing or empty first-aid boxes on BMTC buses and at traffic junctions, and at a proposal to make first-aid kits mandatory at all police stations, outposts, chowkis and beat centres.
+
+Dr Darshana Reddy, Altius Hospitals, said, "Road accidents should not be viewed merely as a traffic management issue but as a major public health concern. While making first-aid kits mandatory at police stations and outposts is a welcome step, equal importance must be given to preventing accidents." She pointed to potholes, uneven roads, open drains, poor street lighting, unsafe footpaths, unscientific barricading and prolonged Metro construction as avoidable risks.
+
+She said severe brain injuries, massive blood loss and damage to vital organs are major causes of trauma-related deaths. Immediate first aid can improve survival chances: control external bleeding through direct pressure, keep the airway clear and ensure prompt transportation to an appropriate trauma centre. Victims with suspected spinal injuries should not be moved unnecessarily.
+
+The golden hour refers to the first 60 minutes, but it should not be treated as a rigid time limit, as victims with severe bleeding or airway obstruction may deteriorate within minutes. "Delayed ambulance access, inadequate prehospital care, lack of awareness about basic first aid and delays in reaching an appropriate trauma centre further contribute to preventable mortality," she said.`,
+  },
   {
     id: 23,
     image: "/newspaper/article-23.png",
@@ -417,10 +439,11 @@ articleData.sort((a, b) => {
   return diff !== 0 ? diff : b.id - a.id;
 });
 
-const articleImages = articleData.map((a) => ({
-  src: a.image,
-  caption: a.topic,
-}));
+const articleImages = articleData.flatMap((a) =>
+  [a.image, a.image2]
+    .filter((src): src is string => !!src)
+    .map((src) => ({ src, caption: a.topic })),
+);
 
 function Lightbox({
   images,
@@ -774,7 +797,11 @@ export default function Articles() {
                   <div className="flex flex-col lg:flex-row">
                     <div
                       className="lg:w-80 xl:w-96 flex-shrink-0 bg-gray-100 cursor-pointer relative group"
-                      onClick={() => setLightboxIdx(idx)}
+                      onClick={() =>
+                        setLightboxIdx(
+                          articleImages.findIndex((i) => i.src === article.image),
+                        )
+                      }
                     >
                       <div className="aspect-[3/4] lg:aspect-auto lg:h-full min-h-[300px] relative">
                         <img

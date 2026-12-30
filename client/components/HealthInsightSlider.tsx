@@ -22,13 +22,16 @@ const AUTOPLAY_MS = 7000;
 
 export function HealthInsightSlider({
   videos = SLIDES,
+  exclusive = false,
   className,
 }: {
   videos?: InsightVideo[];
+  /** Wait for a tap to start, and stop when another video on the page plays. */
+  exclusive?: boolean;
   className?: string;
 }) {
   const [index, setIndex] = useState(0);
-  const [isPlaying, setIsPlaying] = useState(true);
+  const [isPlaying, setIsPlaying] = useState(!exclusive);
   const [muted, setMuted] = useState(true);
   const videoRef = useRef<HTMLVideoElement>(null);
   const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -39,6 +42,8 @@ export function HealthInsightSlider({
   const go = useCallback(
     (next: number) => {
       setIndex(((next % total) + total) % total);
+      setMuted(true);
+      setIsPlaying(true);
     },
     [total],
   );
@@ -57,9 +62,13 @@ export function HealthInsightSlider({
   }, [restartTimer]);
 
   useEffect(() => {
-    setMuted(true);
-    setIsPlaying(true);
-  }, [index]);
+    if (!exclusive) return;
+    const onPlay = (e: Event) => {
+      if (e.target !== videoRef.current) setIsPlaying(false);
+    };
+    document.addEventListener("play", onPlay, true);
+    return () => document.removeEventListener("play", onPlay, true);
+  }, [exclusive]);
 
   useEffect(() => {
     const el = videoRef.current;
@@ -98,7 +107,7 @@ export function HealthInsightSlider({
             playsInline
             muted={muted}
             loop
-            autoPlay
+            autoPlay={isPlaying}
             preload="auto"
             poster={current.poster || undefined}
           >

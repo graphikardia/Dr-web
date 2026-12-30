@@ -430,7 +430,7 @@ const careerHighlights = [
     year: "2012 - 2015",
     title: "Senior Resident",
     subtitle: "St. John's Medical College & Hospital",
-    description: "Post MD training in internal medicine",
+    description: "Post MD training in Pulmonology",
     icon: Users,
     color: "from-cyan-500 to-blue-500",
     flyFrom: "left",
@@ -1222,67 +1222,14 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Check-ups & Tests - Movie Strip */}
-      <section className="section-padding bg-gradient-to-br from-primary/5 via-white to-accent/5 relative overflow-hidden">
-        <div className="absolute bottom-0 right-0 w-80 h-80 bg-accent/8 rounded-full blur-3xl" />
-        <div className="absolute top-0 left-0 w-80 h-80 bg-primary/5 rounded-full blur-3xl" />
-        <div className="container-max relative z-10">
-          <div className="text-center mb-12 animate-slide-up">
-            <span className="inline-block bg-accent/10 text-accent px-4 py-1 rounded-full text-sm font-semibold mb-3">
-              Services
-            </span>
-            <h2>Our Clinics & Programs</h2>
-            <p className="text-muted-foreground mt-3 max-w-2xl mx-auto">
-                Comprehensive clinical services including Allergy Clinic with
-                skin prick testing, comprehensive diabetes management, Obesity
-                Clinic, Adult Immunisation, and Preventive Health Clinics.
-              </p>
-          </div>
-          <div className="relative">
-            <div
-              className="flex gap-4 overflow-x-auto pb-4 scrollbar-hide"
-              style={{ scrollBehavior: "smooth" }}
-            >
-              {[1, 2, 3, 4, 5, 6, 7, 8].map((i) => (
-                <div
-                  key={i}
-                  className="flex-shrink-0 w-64 h-48 rounded-xl overflow-hidden shadow-lg border-2 border-white hover:border-accent transition-all duration-300 hover:scale-105"
-                >
-                  <img
-                    src={`/checkups/checkup-${i}.jpg`}
-                    loading="lazy"
-                    alt={`Check-up ${i}`}
-                    className="w-full h-full object-cover"
-                    onError={(e) => {
-                      const target = e.target as HTMLImageElement;
-                      target.style.display = "none";
-                      target.parentElement!.innerHTML = `
-                        <div class="w-full h-full flex flex-col items-center justify-center bg-gradient-to-br from-accent/10 to-accent/5">
-                          <div class="w-12 h-12 rounded-full bg-accent/20 flex items-center justify-center mb-2">
-                            <svg class="w-6 h-6 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
-                            </svg>
-                          </div>
-                          <p class="text-xs font-semibold text-primary">Check-up ${i}</p>
-                        </div>
-                      `;
-                    }}
-                  />
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Special Check-ups & Timing */}
+      {/* Speciality Clinics & Timings */}
       <section className="section-padding bg-white">
         <div className="container-max">
           <div className="text-center mb-12 animate-slide-up">
             <span className="inline-block bg-accent/10 text-accent px-4 py-1 rounded-full text-sm font-semibold mb-3">
               Clinics
             </span>
-            <h2>Special Clinic & Timings</h2>
+            <h2>Speciality Clinics & Timings</h2>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
             <div className="bg-gradient-to-br from-blue-50 to-blue-100/50 p-6 rounded-xl border border-blue-200 hover:shadow-lg transition-all duration-300">

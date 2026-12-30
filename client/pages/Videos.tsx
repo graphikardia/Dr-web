@@ -3,7 +3,7 @@ import { SEOHead } from "@/components/SEOHead";
 import { HealthInsightSlider } from "@/components/HealthInsightSlider";
 import { SITE, breadcrumbJsonLd } from "@/data/site";
 import { INSIGHT_VIDEOS, OBESITY_CLINIC } from "@/data/obesityClinic";
-import { useState, useRef } from "react";
+import { useState, useRef, useEffect } from "react";
 import { Play, Instagram, Clock, ArrowRight } from "lucide-react";
 import { Link } from "react-router-dom";
 import { cn } from "@/lib/utils";
@@ -14,7 +14,6 @@ const categoryGradients: Record<string, string> = {
   respiratory: "from-teal-600 to-teal-400",
   lifestyle: "from-green-600 to-green-400",
   "health-tips": "from-orange-500 to-amber-400",
-  media: "from-purple-600 to-purple-400",
   all: "from-primary to-primary/70",
 };
 
@@ -34,7 +33,6 @@ const categories = [
   { id: "respiratory", label: "Respiratory" },
   { id: "lifestyle", label: "Lifestyle" },
   { id: "health-tips", label: "Health Tips" },
-  { id: "media", label: "Media Features" },
 ];
 
 const videos: Video[] = [
@@ -60,11 +58,9 @@ const videos: Video[] = [
 
 export default function Videos() {
   const [activeCategory, setActiveCategory] = useState("all");
-  const [isMuted, setIsMuted] = useState(true);
   const [expandedEpisodes, setExpandedEpisodes] = useState<
     Record<number, boolean>
   >({});
-  const videoRef = useRef<HTMLVideoElement>(null);
   const episodesRef = useRef<HTMLDivElement>(null);
 
   /** Sends someone from the auto-playing preview to the full-length players. */
@@ -76,12 +72,41 @@ export default function Videos() {
     });
   };
 
-  const toggleMute = () => {
-    if (videoRef.current) {
-      videoRef.current.muted = !videoRef.current.muted;
-      setIsMuted(videoRef.current.muted);
-    }
-  };
+  // Only one video plays at a time.
+  useEffect(() => {
+    let activeReel: HTMLIFrameElement | null = null;
+
+    const stopReel = () => {
+      // Instagram embeds have no pause API; reloading is the only way to stop one.
+      if (activeReel?.isConnected) activeReel.src = activeReel.src;
+      activeReel = null;
+    };
+    const pauseVideos = (except?: EventTarget | null) =>
+      document.querySelectorAll("video").forEach((v) => {
+        if (v !== except) v.pause();
+      });
+
+    const onPlay = (e: Event) => {
+      pauseVideos(e.target);
+      stopReel();
+    };
+    document.addEventListener("play", onPlay, true);
+
+    // Clicks inside a cross-origin embed send no event here, only a focus change.
+    const timer = setInterval(() => {
+      const el = document.activeElement;
+      if (!(el instanceof HTMLIFrameElement) || el === activeReel) return;
+      if (!el.src.includes("instagram.com/reel/")) return;
+      stopReel();
+      activeReel = el;
+      pauseVideos();
+    }, 300);
+
+    return () => {
+      document.removeEventListener("play", onPlay, true);
+      clearInterval(timer);
+    };
+  }, []);
 
   const filteredVideos =
     activeCategory === "all"
@@ -140,54 +165,16 @@ export default function Videos() {
             </p>
             <div className="rounded-2xl overflow-hidden shadow-xl bg-black relative">
               <video
-                ref={videoRef}
                 className="w-full aspect-video"
+                controls
                 playsInline
-                muted={isMuted}
+                muted
                 loop
                 autoPlay
                 preload="auto"
               >
                 <source src="/CME-Programme.mp4" type="video/mp4" />
               </video>
-              <button
-                onClick={toggleMute}
-                className="absolute bottom-4 right-4 z-20 w-10 h-10 rounded-full bg-black/60 hover:bg-black/80 text-white flex items-center justify-center transition-all hover:scale-110 backdrop-blur-sm border border-white/20"
-                aria-label={isMuted ? "Unmute" : "Mute"}
-              >
-                {isMuted ? (
-                  <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    width="20"
-                    height="20"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  >
-                    <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
-                    <line x1="23" y1="9" x2="17" y2="15" />
-                    <line x1="17" y1="9" x2="23" y2="15" />
-                  </svg>
-                ) : (
-                  <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    width="20"
-                    height="20"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  >
-                    <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
-                    <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07" />
-                  </svg>
-                )}
-              </button>
             </div>
           </div>
 
@@ -202,7 +189,7 @@ export default function Videos() {
                   Featured · Latest Insight
                 </span>
                 <span className="text-xs text-muted-foreground">
-                  Auto-plays every 7 seconds
+                  Tap to play
                 </span>
               </div>
               <h3 className="text-xl md:text-2xl font-bold text-primary mb-2">
@@ -222,7 +209,7 @@ export default function Videos() {
                 Watch the full episodes
                 <ArrowRight className="w-4 h-4" aria-hidden="true" />
               </button>
-              <HealthInsightSlider />
+              <HealthInsightSlider exclusive />
             </div>
           )}
 
