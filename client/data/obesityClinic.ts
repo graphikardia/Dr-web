@@ -139,4 +139,26 @@ export const INSIGHT_VIDEOS: InsightVideo[] = [
     duration: "1:02",
     topics: ["Nausea", "Constipation", "Diarrhea", "Hydration", "Red-flag symptoms"],
   },
+  {
+    id: 11,
+    episode: "Episode 11",
+    title: "Are You the Right Candidate for GLP-1 Medication?",
+    description:
+      "GLP-1 injections are everywhere right now — but how do you know if you're the right candidate? Dr. Darshana explains the FDA-approved indications: type 2 diabetes, obesity with a BMI over 30, and overweight with a BMI over 27 plus a comorbidity. She names two absolute contraindications: medullary thyroid carcinoma and MEN2 syndrome. Hashimoto's disease, thyroid nodules, PCOS, hormone replacement therapy, other thyroid cancers such as papillary or follicular carcinoma, gallbladder removal and raised pancreatic enzymes are not contraindications. Caution is needed in type 1 diabetes, adolescents and children. Being overweight doesn't automatically make a GLP-1 the right fit, and having another medical condition doesn't automatically rule it out — speak to your doctor about your eligibility.",
+    src: "/health-videos/obesity-metabolic-health-ep11.mp4",
+    poster: "/health-videos/obesity-metabolic-health-ep11.jpg",
+    duration: "1:30",
+    topics: ["GLP-1 eligibility", "BMI criteria", "Contraindications", "Thyroid", "PCOS"],
+  },
+  {
+    id: 12,
+    episode: "Episode 12",
+    title: "Are There Age Limits for GLP-1 Drugs?",
+    description:
+      "Is there an age limit for GLP-1 medicines? Dr. Darshana explains that there is an approved indication for children aged 10 and above with type 2 diabetes, and for children above 12 with obesity. In adults, young or old, there is no definitive age cut-off for starting. Older adults at high risk of sarcopenia, or muscle loss, need caution: more emphasis on diet and strength training, with frequent monitoring to reassess body composition. If you're considering your GLP-1 options, talk to your doctor.",
+    src: "/health-videos/obesity-metabolic-health-ep12.mp4",
+    poster: "/health-videos/obesity-metabolic-health-ep12.jpg",
+    duration: "0:44",
+    topics: ["Age limits", "Children & teens", "Older adults", "Sarcopenia", "Strength training"],
+  },
 ];
